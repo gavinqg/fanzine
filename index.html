@@ -30,6 +30,14 @@
           radial-gradient(70% 40% at 0% 100%, rgba(48,209,230,0.26), transparent 72%),
           radial-gradient(50% 30% at 100% 100%, rgba(255,95,150,0.20), transparent 72%); } }
       #root { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; display: flex; flex: 1; }
+      /* app instalado: o iOS deixa uma faixa embaixo; a borda de baixo some na cor do fundo */
+      @media (display-mode: standalone) {
+        body::after { content: ''; position: fixed; left: 0; right: 0; bottom: 0; height: 22px; z-index: 2; pointer-events: none;
+          background: linear-gradient(to top, #F2F2F7 0%, rgba(242,242,247,0.85) 45%, rgba(242,242,247,0) 100%); }
+      }
+      @media (display-mode: standalone) and (prefers-color-scheme: dark) {
+        body::after { background: linear-gradient(to top, #000000 0%, rgba(0,0,0,0.85) 45%, rgba(0,0,0,0) 100%); }
+      }
       input, textarea { font-size: 16px; }
     </style>
   <link rel="icon" href="/favicon.ico"/></head>
