@@ -18,13 +18,24 @@
       html, body { height: 100%; height: 100dvh; min-height: -webkit-fill-available; }
       body { overflow: hidden; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; background: #F2F2F7; }
       @media (prefers-color-scheme: dark) { body { background: #000000; } }
-      #root { display: flex; height: 100%; height: 100dvh; flex: 1; }
+      body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+        background:
+          radial-gradient(70% 38% at 12% 0%, rgba(10,132,255,0.30), transparent 72%),
+          radial-gradient(55% 34% at 100% 22%, rgba(191,90,242,0.20), transparent 72%),
+          radial-gradient(70% 40% at 0% 100%, rgba(48,209,230,0.16), transparent 72%),
+          radial-gradient(50% 30% at 100% 100%, rgba(255,95,150,0.12), transparent 72%); }
+      @media (prefers-color-scheme: dark) { body::before { background:
+          radial-gradient(70% 38% at 12% 0%, rgba(10,132,255,0.55), transparent 72%),
+          radial-gradient(55% 34% at 100% 22%, rgba(191,90,242,0.38), transparent 72%),
+          radial-gradient(70% 40% at 0% 100%, rgba(48,209,230,0.26), transparent 72%),
+          radial-gradient(50% 30% at 100% 100%, rgba(255,95,150,0.20), transparent 72%); } }
+      #root { position: relative; z-index: 1; display: flex; height: 100%; height: 100dvh; flex: 1; }
       input, textarea { font-size: 16px; }
     </style>
   <link rel="icon" href="/fanzine/favicon.ico"/></head>
   <body>
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <div id="root"></div>
-  <script src="/fanzine/_expo/static/js/web/index-e37d90d59894e653dee177e86da22408.js" defer></script>
+  <script src="/fanzine/_expo/static/js/web/index-2be6eec2c965ddf321090688f7a93f3a.js" defer></script>
 </body>
 </html>
